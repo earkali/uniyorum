@@ -1,0 +1,86 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Ana dizindeki dosyalar (site_logo.jpg gibi) - herkes okuyabilir
+    match /{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Üniversite logoları - herkes okuyabilir, giriş yapmış kullanıcılar yazabilir
+    match /universty_logos/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Diğer dosyalar için varsayılan kurallar
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Kullanıcı profilleri - giriş yapmadan önce de okuma için
+    match /users/{userId} {
+      allow read, list: if true; // Giriş yapmadan önce de erişim
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Üniversiteler
+    match /universities/{universityId} {
+      allow read: if true;
+      allow write: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Bölümler
+    match /departments/{departmentId} {
+      allow read: if true;
+      allow write: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Önlisans programları
+    match /associatePrograms/{programId} {
+      allow read: if true;
+      allow write: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Yorumlar
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && (
+        resource.data.userId == request.auth.uid ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    // Bölüm yorumları
+    match /departmentReviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && (
+        resource.data.userId == request.auth.uid ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    // Blog yazıları
+    match /blogPosts/{postId} {
+      allow read: if true;
+      allow write: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Form gönderimleri
+    match /formSubmissions/{submissionId} {
+      allow create: if request.auth != null;
+      allow read, update: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+} 

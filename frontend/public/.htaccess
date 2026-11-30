@@ -1,0 +1,9 @@
+# Protect private directory
+<Directory "/private">
+    Order allow,deny
+    Deny from all
+</Directory>
+
+# Redirect private files to 404
+RewriteEngine On
+RewriteRule ^private/.*$ - [F,L] 

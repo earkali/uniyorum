@@ -1,0 +1,21 @@
+{
+  "name": "ÜniYorum - Türkiye Üniversiteleri ve Bölüm Yorumları",
+  "short_name": "ÜniYorum",
+  "description": "Türkiye üniversiteleri hakkında gerçek öğrenci deneyimleri ve yorumları",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/site_logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "reference"],
+  "lang": "tr",
+  "dir": "ltr"
+} 

@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Disallow private files
+Disallow: /private/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /admin-panel
+
+# Sitemap
+Sitemap: https://uniyorum.org/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1 
